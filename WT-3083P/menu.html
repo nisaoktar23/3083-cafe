@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Red Cafe - Menü</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      xintegrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  </head>
+  <body>
+    <!-- Navbar (Aynı stil ve linkler kullanıldı) -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm fixed-top">
+            <div class="container">
+              <a class="navbar-brand text-danger fw-bold fs-4" href="index.html">Red Cafe</a> <button
+                  class="navbar-toggler"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbarNav"
+                  aria-controls="navbarNav"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+              >
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.html">Anasayfa</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="menu.html">Menü</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Hakkımızda</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="reservation.html">İletişim</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+    </header>
+
+    <main class="pt-5">
+        <!-- Menü Başlığı -->
+        <header class="py-5 bg-danger text-white text-center">
+            <div class="container">
+                <h1 class="display-4 fw-bolder">Tüm Menü</h1>
+                <p class="lead fw-normal text-white-50 mb-0">Tutkulu kahvelerimiz ve el yapımı özel tatlılarımız. Her damak zevkine uygun lezzetler Red Cafe'de!</p>
+            </div>
+        </header>
+
+        <!-- Kahveler Bölümü -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="mb-4 text-danger fw-bold border-bottom pb-2"><i class="bi bi-cup-hot-fill me-2"></i>Sıcak Kahveler</h2>
+                <div class="list-group shadow-sm">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Espresso Tutkusu</h5>
+                            <p class="mb-1 text-muted">Yoğun, sert ve aromatik tek shot kahve deneyimi.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">180 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Latte Macchiato</h5>
+                            <p class="mb-1 text-muted">Süt köpüğü üzerine dökülen Espresso ile yumuşak bir lezzet.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">210 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Filtre Kahve (Günlük Kavrulmuş)</h5>
+                            <p class="mb-1 text-muted">Özenle seçilmiş çekirdeklerle hazırlanan lezzet.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">190 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Türk Kahvesi (Geleneksel)</h5>
+                            <p class="mb-1 text-muted">Özel bakır cezvede, köpüklü ve yoğun lezzet.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">160 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Mocha Deluxe</h5>
+                            <p class="mb-1 text-muted">Çikolata ve kremanın, yoğun Espresso ile buluşması.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">230 TL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- YENİ BÖLÜM: Soğuk İçecekler -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="mb-4 text-danger fw-bold border-bottom pb-2"><i class="bi bi-x-diamond-fill me-2"></i>Özel Soğuk İçecekler</h2>
+                <div class="list-group shadow-sm">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Red Shaker (Mekana Özel)</h5>
+                            <p class="mb-1 text-muted">Çilek, nar ve nane notalı, ferahlatıcı yaz içeceği.</p>
+                        </div>
+                        <span class="badge bg-danger rounded-pill fs-6">240 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Iced Latte Karamel</h5>
+                            <p class="mb-1 text-muted">Soğuk süt, Espresso ve karamel şurubuyla hazırlanmıştır.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">220 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Taze Sıkılmış Portakal Suyu</h5>
+                            <p class="mb-1 text-muted">Günün en taze meyvelerinden hazırlanan vitamin deposu.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">170 TL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tatlılar Bölümü (Daha fazla ürün eklendi) -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="mb-4 text-danger fw-bold border-bottom pb-2"><i class="bi bi-cake-fill me-2"></i>Tatlılar</h2>
+                <div class="list-group shadow-sm">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Red Velvet Rüyası (En Popüler)</h5>
+                            <p class="mb-1 text-muted">Kadifemsi doku, özel krema ve kırmızı renk teması.</p>
+                        </div>
+                        <span class="badge bg-danger rounded-pill fs-6">275 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Çikolatalı Sufle</h5>
+                            <p class="mb-1 text-muted">Sıcak çikolata dolgulu, dondurma ile servis edilir.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">240 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Limonlu Cheesecake</h5>
+                            <p class="mb-1 text-muted">Taze limon ve kıtır tabanla ferahlatıcı lezzet.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">260 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Tiramisu Klassik</h5>
+                            <p class="mb-1 text-muted">Katmanlı mascarpone peyniri ve Espresso aroması.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">250 TL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atıştırmalıklar Bölümü -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="mb-4 text-danger fw-bold border-bottom pb-2"><i class="bi bi-sandwich-fill me-2"></i>Atıştırmalıklar</h2>
+                <div class="list-group shadow-sm">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Güne Başlangıç Sandviçi (Çok Satan)</h5>
+                            <p class="mb-1 text-muted">Tam buğday ekmeği ve taze malzemelerle doyurucu lezzet.</p>
+                        </div>
+                        <span class="badge bg-danger rounded-pill fs-6">300 TL</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-bold">Meksika Usulü Tost</h5>
+                            <p class="mb-1 text-muted">Baharatlı tavuk, jalapeno ve cheddar peyniri.</p>
+                        </div>
+                        <span class="badge bg-dark rounded-pill fs-6">320 TL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark mt-auto">
+        <div class="container">
+            <p class="m-0 text-center text-white">Copyright &copy; 2025 Red Cafe</p>
+        </div>
+    </footer>
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      xintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
+

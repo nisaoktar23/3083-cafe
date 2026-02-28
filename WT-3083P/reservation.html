@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Red Cafe - Rezervasyon</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      xintegrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Style for smooth scrolling, assuming it's in style.css -->
+    <style>
+      body { padding-top: 70px; } 
+    </style>
+  </head>
+  <body>
+    <!-- Navbar (Aynı stil ve linkler kullanıldı) -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm fixed-top">
+            <div class="container">
+              <a class="navbar-brand text-danger fw-bold fs-4" href="index.html">Red Cafe</a> <button
+                  class="navbar-toggler"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbarNav"
+                  aria-controls="navbarNav"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+              >
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.html">Anasayfa</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="menu.html">Menü</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Hakkımızda</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="reservation.html">İletişim</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+    </header>
+
+    <main class="pt-5">
+        <!-- Rezervasyon Başlığı -->
+        <header class="py-5 bg-danger text-white text-center">
+            <div class="container">
+                <h1 class="display-4 fw-bolder">Rezervasyon Yapın</h1>
+                <p class="lead fw-normal text-white-50 mb-0">Özel anlarınız için yerinizi ayırtın. Size en iyi şekilde hizmet verebilmemiz için formu doldurunuz.</p>
+            </div>
+        </header>
+
+        <!-- Rezervasyon Formu -->
+        <section class="py-5">
+            <div class="container d-flex justify-content-center">
+                <div class="card shadow p-4" style="max-width: 600px; width: 100%;">
+                    <h4 class="card-title mb-4 text-center text-danger">Masa Rezervasyonu</h4>
+                    
+                    <!-- Form ID'si eklendi ve onSubmit olayı eklendi -->
+                    <form id="reservationForm" onsubmit="saveReservation(event)">
+                        
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Adınız Soyadınız</label>
+                            <input type="text" class="form-control" id="fullName" name="fullName" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-posta Adresiniz</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="date" class="form-label">Tarih</label>
+                                <input type="date" class="form-control" id="date" name="date" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="time" class="form-label">Saat</label>
+                                <input type="time" class="form-control" id="time" name="time" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="guests" class="form-label">Kişi Sayısı</label>
+                            <input type="number" class="form-control" id="guests" name="guests" min="1" max="10" required>
+                        </div>
+
+                        <!-- Mesaj alanı, form gönderme durumunu gösterecek -->
+                        <div id="formMessage" class="alert alert-success d-none" role="alert"></div>
+
+                        <button type="submit" class="btn btn-danger w-100 fw-bold">Rezervasyon Yap</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark mt-auto">
+        <div class="container">
+            <p class="m-0 text-center text-white">Copyright &copy; 2025 Red Cafe</p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      xintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Firebase SDK (Kullanılması Zorunlu) -->
+    <script type="module">
+        // Firebase kütüphanelerinin içe aktarılması
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firestore ve Auth değişkenleri (Global olarak ayarlanacak)
+        let db, auth;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Firebase başlatma ve kimlik doğrulama
+        const initFirebase = async () => {
+            try {
+                // Konfigürasyonu kontrol et ve başlat (projectId dahil)
+                const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Kullanıcı kimlik doğrulama
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                console.log("Firebase initialized and user signed in.");
+
+            } catch (error) {
+                // Bağlantı hatası durumunda mesajı göster
+                console.error("Firebase initialization or sign-in failed:", error);
+                
+                // Mesaj alanını bulun
+                const formMessage = document.getElementById('formMessage');
+                
+                // Mesaj alanını görünür yap ve hata stilini ekle
+                formMessage.classList.remove('d-none', 'alert-success');
+                formMessage.classList.add('alert-danger');
+                formMessage.textContent = "Veritabanı bağlantı hatası: " + error.message;
+            }
+        };
+
+        // Rezervasyonu kaydetme fonksiyonu (HTML formundan çağrılır)
+        window.saveReservation = async (event) => {
+            event.preventDefault(); // Sayfanın yeniden yüklenmesini engelle
+            
+            const form = event.target;
+            const formMessage = document.getElementById('formMessage');
+
+            // Mesajı temizle ve gizle
+            formMessage.classList.add('d-none');
+            formMessage.textContent = '';
+
+
+            if (!db || !auth || !auth.currentUser) {
+                formMessage.classList.remove('d-none');
+                formMessage.classList.add('alert-danger');
+                formMessage.textContent = "Veritabanı henüz hazır değil veya kullanıcı kimliği doğrulanamadı. Lütfen sayfayı yenileyin.";
+                console.error("Database or Auth not ready.");
+                return;
+            }
+
+            try {
+                // Form verilerini topla
+                const reservationData = {
+                    fullName: form.fullName.value,
+                    email: form.email.value,
+                    date: form.date.value,
+                    time: form.time.value,
+                    guests: parseInt(form.guests.value, 10),
+                    createdAt: serverTimestamp(), // Kayıt zamanı
+                    userId: auth.currentUser.uid,
+                    status: 'Pending' // Rezervasyon durumu eklendi
+                };
+
+                // Firestore'da rezervasyonları kaydet
+                // Güvenlik kuralları gereği public alanda saklıyoruz: /artifacts/{appId}/public/data/reservations
+                const reservationsCollectionRef = collection(db, `artifacts/${appId}/public/data/reservations`);
+                await addDoc(reservationsCollectionRef, reservationData);
+
+                // Başarı mesajını göster
+                formMessage.classList.remove('d-none', 'alert-danger');
+                formMessage.classList.add('alert-success');
+                formMessage.textContent = "Rezervasyonunuz başarıyla kaydedildi! En kısa sürede onay için dönüş yapılacaktır.";
+
+                // Formu temizle
+                form.reset();
+                
+            } catch (e) {
+                // Hata mesajını göster
+                console.error("Rezervasyon kaydı sırasında hata oluştu: ", e);
+                formMessage.classList.remove('d-none', 'alert-success');
+                formMessage.classList.add('alert-danger');
+                formMessage.textContent = `Rezervasyon kaydı başarısız oldu: ${e.message}`;
+            }
+        };
+
+        // Firebase'i başlat
+        initFirebase();
+    </script>
+  </body>
+</html>
+
+

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Red Cafe</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      xintegrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- Bootstrap Icons CDN (İkonların görünmesi için gerekli) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+  </head>
+  <body>
+    <!-- Navbar (Beyaz Arka Plan ile Kontrast Sağlandı) -->
+    <header>
+      <nav
+        class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm fixed-top"
+      >
+        <div class="container">
+          <!-- Markayı kırmızı (danger) ve kalın yaparak öne çıkarıyoruz -->
+          <a class="navbar-brand text-danger fw-bold fs-4" href="index.html"
+            >Red Cafe</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="index.html"
+                  >Anasayfa</a
+                >
+              </li>
+              <li class="nav-item">
+                <!-- Link menu.html sayfasına yönlendirildi -->
+                <a class="nav-link" href="menu.html">Menü</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Hakkımızda</a>
+              </li>
+              <li class="nav-item">
+                <!-- Link reservation.html sayfasına yönlendirildi -->
+                <a class="nav-link" href="reservation.html">İletişim</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <header class="py-5 bg-danger text-white">
+      <div class="container px-4 px-lg-5 my-5">
+        <div class="row gx-4 gx-lg-5 align-items-center">
+          <div class="col-lg-7">
+            <h1 class="display-4 fw-bolder">
+              Red Cafe: Şehrin En Tutkulu Kahveleri
+            </h1>
+            <p class="lead fw-normal text-white-50 mb-0">
+              Kırmızı temamızın sıcaklığıyla sarmalanın. Taze demlenmiş
+              kahvelerimiz ve özel tatlılarımızla gününüze enerji katın.
+            </p>
+            <div class="mt-4">
+              <!-- Buton linki menu.html'e ayarlandı -->
+              <a class="btn btn-lg btn-secondary me-3" href="menu.html"
+                >Menüye Göz At</a
+              >
+              <!-- Buton linki reservation.html'e ayarlandı -->
+              <a class="btn btn-lg btn-outline-light" href="reservation.html"
+                >Rezervasyon Yap</a
+              >
+            </div>
+          </div>
+          <div class="col-lg-5 mt-5 mt-lg-0 text-center">
+            <img
+              class="img-fluid rounded-3"
+              src="assets/img/tatli.png"
+              alt="Red Cafe - Çilekli Tatlılar"
+              style="max-height: 400px; object-fit: cover"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Neden Bizi Tercih Etmelisiniz Bölümü -->
+    <section class="py-5">
+      <div class="container px-4 px-lg-5">
+        <h2 class="text-center mb-5 display-5 fw-bolder">
+          Neden Bizi Tercih Etmelisiniz?
+        </h2>
+
+        <p class="lead text-center text-muted mb-5">
+          Şehrin karmaşasından bir mola verin ve kırmızının sıcaklığıyla
+          sarmalanın. En taze çekirdeklerden demlenen kahvemiz ve el yapımı
+          lezzetlerimizle size unutulmaz bir deneyim sunuyoruz.
+        </p>
+
+        <div
+          class="row gx-4 gx-lg-5 row-cols-md-2 row-cols-xl-4 justify-content-center"
+        >
+          <!-- Özellik 1: Taze Kahveler -->
+          <div class="col mb-5">
+            <div class="text-center">
+              <div
+                class="feature bg-danger bg-gradient text-white rounded-3 mb-3 p-3 d-inline-block"
+              >
+                <i class="bi bi-cup-hot fs-2"></i>
+              </div>
+              <h5 class="fw-bolder">Taze Kahveler</h5>
+              <p class="text-muted">
+                En kaliteli Arabica çekirdeklerinden, her fincan için taze
+                çekilerek hazırlanır. Zengin aromayı ve mükemmel kıvamı
+                deneyimleyin.
+              </p>
+            </div>
+          </div>
+
+          <!-- Özellik 2: Özel Tatlılar -->
+          <div class="col mb-5">
+            <div class="text-center">
+              <div
+                class="feature bg-danger bg-gradient text-white rounded-3 mb-3 p-3 d-inline-block"
+              >
+                <i class="bi bi-cake fs-2"></i>
+              </div>
+              <h5 class="fw-bolder">Özel Tatlılar</h5>
+              <p class="text-muted">
+                Her biri sevgiyle ve taze malzemelerle günlük hazırlanan el
+                yapımı tatlılar. Kahvenizle mükemmel uyumu yakalayın.
+              </p>
+            </div>
+          </div>
+
+          <!-- Özellik 3: Samimi Atmosfer -->
+          <div class="col mb-5">
+            <div class="text-center">
+              <div
+                class="feature bg-danger bg-gradient text-white rounded-3 mb-3 p-3 d-inline-block"
+              >
+                <i class="bi bi-people-fill fs-2"></i>
+              </div>
+              <h5 class="fw-bolder">Samimi Atmosfer</h5>
+              <p class="text-muted">
+                Rahatlayın, çalışın veya sosyalleşin; aradığınız huzur ve
+                kırmızı tema burada.
+              </p>
+            </div>
+          </div>
+
+          <!-- Özellik 4: Hızlı Teslimat -->
+          <div class="col mb-5">
+            <div class="text-center">
+              <div
+                class="feature bg-danger bg-gradient text-white rounded-3 mb-3 p-3 d-inline-block"
+              >
+                <i class="bi bi-truck fs-2"></i>
+              </div>
+              <h5 class="fw-bolder">Hızlı Teslimat</h5>
+              <p class="text-muted">
+                Sıcak kahveniz ve taze tatlınız kapınıza hızla ve güvenle
+                ulaşır.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne Çıkan Lezzetler Bölümü (Kartlar) -->
+    <section class="py-5 bg-light" id="menu-anasayfa">
+      <div class="container px-4 px-lg-5">
+        <h2 class="text-center mb-5 display-5 fw-bolder">
+          Öne Çıkan Lezzetler
+        </h2>
+        <div class="row gx-4 gx-lg-5 row-cols-1 row-cols-md-3">
+          <div class="col mb-5">
+            <div class="card h-100 shadow">
+              <img
+                class="card-img-top"
+                src="assets/img/espresso.png"
+                alt="Özel Demleme Kahve"
+                style="height: 200px; object-fit: cover"
+              />
+              <div class="card-body p-4">
+                <div class="text-center">
+                  <h5 class="fw-bolder">Espresso Tutkusu</h5>
+                  <div class="badge bg-danger text-white mb-2">Popüler</div>
+                  <span></span>
+                </div>
+                <p class="card-text mt-3 text-muted">
+                  Özel Arabica çekirdeklerinden, mükemmel kıvam ve zengin
+                  aromalı demleme.
+                </p>
+              </div>
+              <!-- Buton menu.html'e yönlendirildi -->
+              <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                <div class="text-center">
+                  <a class="btn btn-outline-danger mt-auto" href="menu.html"
+                    >Menüye Git</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col mb-5">
+            <div class="card h-100 shadow">
+              <img
+                class="card-img-top"
+                src="assets/img/red velvet.png"
+                alt="Kırmızı Kadife Kek"
+                style="height: 200px; object-fit: cover"
+              />
+              <div class="card-body p-4">
+                <div class="text-center">
+                  <h5 class="fw-bolder">Red Velvet Rüyası</h5>
+                  <div class="badge bg-secondary text-white mb-2">Yeni</div>
+                  <span></span>
+                </div>
+                <p class="card-text mt-3 text-muted">
+                  Kadifemsi dokusu ve özel kreması ile Red Cafe'nin en gözde
+                  tatlısı.
+                </p>
+              </div>
+              <!-- Buton menu.html'e yönlendirildi -->
+              <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                <div class="text-center">
+                  <a class="btn btn-outline-danger mt-auto" href="menu.html"
+                    >Menüye Git</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col mb-5">
+            <div class="card h-100 shadow">
+              <img
+                class="card-img-top"
+                src="assets/img/sandvic.png"
+                alt="Güne Başlangıç Sandviçi"
+                style="height: 200px; object-fit: cover"
+              />
+              <div class="card-body p-4">
+                <div class="text-center">
+                  <h5 class="fw-bolder">Güne Başlangıç Sandviçi</h5>
+                  <div class="badge bg-danger text-white mb-2">Çok Satan</div>
+                  <span></span>
+                </div>
+                <p class="card-text mt-3 text-muted">
+                  Tam buğday ekmeği, taze yeşillikler ve özel peynirler ile
+                  doyurucu lezzet.
+                </p>
+              </div>
+              <!-- Buton menu.html'e yönlendirildi -->
+              <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                <div class="text-center">
+                  <a class="btn btn-outline-danger mt-auto" href="menu.html"
+                    >Menüye Git</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark">
+      <div class="container">
+        <p class="m-0 text-center text-white">
+          Copyright &copy; 2025 Nisanur Oktar
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scriptler -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      xintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
